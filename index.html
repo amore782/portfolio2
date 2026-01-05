@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asma | SAP HR & Full-Stack Developer</title>
+  <style id="theme-styles">
+    :root {
+      --bg: #ffffff;
+      --bg-sidebar: #ffffff;
+      --text: #1e1e2f;
+      --text-secondary: #4b5563;
+      --text-light: #6b7280;
+      --border: #dbeafe;
+      --card-shadow: rgba(0,0,0,0.05);
+      --primary: #AF457D;
+      --primary-light: #f5e6ec;
+      --primary-hover: #d96b9e;
+      --accent: #e2e8f0;
+      --timeline-line: #f1e4e9;
+    }
+
+    .dark-mode {
+      --bg: #1a1a1f;
+      --bg-sidebar: #1e1e26;
+      --text: #e6e6f0;
+      --text-secondary: #c5c6d0;
+      --text-light: #a0a1b0;
+      --border: #3a3a48;
+      --card-shadow: rgba(0,0,0,0.2);
+      --timeline-line: #3a3038;
+      --accent: #2d2d3a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .container {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .sidebar {
+      flex: 0 0 280px;
+      background: var(--bg-sidebar);
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px var(--card-shadow);
+      transition: all 0.4s ease;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 1.5rem;
+      border: 4px solid var(--accent);
+      box-shadow: 0 6px 12px rgba(175,69,125,0.2);
+      transition: transform 0.3s ease;
+    }
+    .profile-pic:hover {
+      transform: scale(1.03);
+    }
+    .profile-pic img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section { margin-bottom: 2.8rem; }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--timeline-line);
+    }
+
+    .theme-toggle {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 28px;
+      border-radius: 14px;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(175,69,125,0.3);
+      transition: all 0.3s ease;
+    }
+    .theme-toggle:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .contact-item {
+      display: flex;
+      margin-bottom: 0.9rem;
+      align-items: flex-start;
+      transition: color 0.2s;
+    }
+    .contact-icon {
+      margin-right: 0.8rem;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .contact-text {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--timeline-line);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.8rem;
+      padding-left: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .timeline-item:hover {
+      transform: translateX(4px);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--timeline-line);
+    }
+    .timeline-date {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-company {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-role {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .skills-list, .lang-list, .db-list, .tools-list {
+      list-style: none;
+    }
+    .skill-item {
+      margin-bottom: 1rem;
+    }
+    .skill-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    .skill-bar {
+      height: 8px;
+      background: var(--accent);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .skill-progress {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 4px;
+      transition: width 1s ease-in-out;
+    }
+
+    .lang-list li,
+    .db-list li,
+    .tools-list li {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .project-card {
+      background: var(--bg-sidebar);
+      padding: 1.3rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px var(--card-shadow);
+      margin-bottom: 1.4rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid var(--primary);
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(175,69,125,0.15);
+    }
+    .project-year {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+    .project-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .timeline { padding-left: 1rem; }
+      .timeline-item::before { left: -6px; width: 10px; height: 10px; }
+      .theme-toggle {
+        top: 15px;
+        right: 15px;
+      }
+    }
+    @media (max-width: 480px) {
+      body { padding: 1rem; }
+      .profile-pic { width: 120px; height: 120px; }
+      .name { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dark/Light Mode Toggle -->
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+
+  <div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="profile-pic">
+        <img src="Design uten navn.jpg" alt="Asma">
+      </div>
+      <h1 class="name">Asma</h1>
+      <p class="title">SAP HR & Full-Stack Developer</p>
+
+      <div class="section">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-item">
+          <span class="contact-icon">📱</span>
+          <span class="contact-text">+213 697 739 217</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <span class="contact-text">algerasma99@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <span class="contact-text">Hassi Messaoud, Algeria</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Languages</h2>
+        <ul class="lang-list">
+          <li>Arabic (Native)</li>
+          <li>French (Native)</li>
+          <li>English (Professional)</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <ul class="skills-list">
+          <li class="skill-item">
+            <div class="skill-name"><span>SAP HR / ABAP</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name"><span>Java / J2EE</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name"><span>React.js</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name"><span>Angular</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name"><span>JavaScript / HTML / CSS</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+          </li>
+          <li class="skill-item">
+            <div class="skill-name"><span>PHP</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+          </li>
+		  
+		  <li class="skill-item">
+		  <div class="skill-name"><span>WordPress </span><span>85%</span></div>
+		  <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+		</li>
+	
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Databases</h2>
+        <ul class="db-list">
+          <li>MySQL</li>
+          <li>PostgreSQL</li>
+          <li>Oracle</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Tools & Platforms</h2>
+        <ul class="tools-list">
+          <li>Eclipse, NetBeans, VS Code</li>
+          <li>Visual Studio</li>
+          <li>SQL Developer</li>
+          <li>Tomcat, Maven</li>
+          <li>SAP HCM Modules</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      
+     <div class="section">
+	  <h2 class="section-title">Professional Overview</h2>
+	  <p>
+		Senior Full-Stack Developer and SAP HR Specialist with 13+ years of experience in Algeria. Expert in Java/J2EE, React, Angular, SAP HCM (Infotypes, ABAP, Workflows), and enterprise-grade web applications. Proven expertise in building responsive websites, WordPress solutions, custom web apps, and robust Point-of-Sale (POS) & inventory systems. Successfully delivered integrated systems for HR, payroll, QHSE, travel, dental clinics, and retail environments.
+	  </p>
+	</div>
+
+      <div class="section">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">May 2016 – Present</div>
+            <div class="timeline-company">ENAFOR – Hassi Messaoud</div>
+            <div class="timeline-role">SAP HR Engineer</div>
+            <div class="timeline-desc">
+              Configure and maintain SAP HCM modules (Time Management, PA). Develop custom Infotypes and ABAP programs. Execute SAP Queries, train users, and apply system patches.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Oct 2012 – May 2016</div>
+            <div class="timeline-company">ENAGEO – Hassi Messaoud</div>
+            <div class="timeline-role">Software Engineer (J2EE)</div>
+            <div class="timeline-desc">
+              Developed full-stack web apps using Java, J2EE, HTML/CSS/JS. Designed relational databases (MySQL, PostgreSQL, Oracle). Collaborated with QA and ops teams for quality delivery.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Jan 2011 – Apr 2011</div>
+            <div class="timeline-company">EPPM – Hassi Messaoud</div>
+            <div class="timeline-role">Purchasing Assistant</div>
+            <div class="timeline-desc">
+              Prepared tenders, assisted in procurement, followed up with suppliers, and communicated with subcontractors.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Dec 2022</div>
+            <div class="timeline-company">Enafor Drilling School</div>
+            <div class="timeline-role">HR400 – Payroll Configuration (SAP)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Oct 2022</div>
+            <div class="timeline-company">Enafor Drilling School</div>
+            <div class="timeline-role">BC425 – Enhancement & Modification (SAP)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Oct 2022</div>
+            <div class="timeline-company">Enafor Drilling School</div>
+            <div class="timeline-role">BC480 – PDF-Based Print Forms (SAP)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Sep 2021</div>
+            <div class="timeline-company">ENAFOR</div>
+            <div class="timeline-role">BIT600/601 – SAP Workflow (Concepts & Custom)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2016</div>
+            <div class="timeline-company">Mouloud Mammeri University</div>
+            <div class="timeline-role">Master’s in Computer Science – Information Systems</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2010</div>
+            <div class="timeline-company">Kasdi Merbah University</div>
+            <div class="timeline-role">State Engineer – Industrial Informatics</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2009–2010</div>
+            <div class="timeline-company">Mahjoubi Dhouwadi Institute</div>
+            <div class="timeline-role">CCNA Discovery (Cisco Networking)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2005</div>
+            <div class="timeline-company">Lycée El-Djilali El-Yabes</div>
+            <div class="timeline-role">Baccalaureate – Life & Natural Sciences</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Key Projects</h2>
+		<div class="project-card">
+		  <div class="project-year">2024</div>
+		  <div class="project-title">POS & Inventory Management System</div>
+		  <div class="project-desc">
+			A modern Point-of-Sale and inventory management system built with React, Spring Boot, and MySQL. Features real-time stock tracking, sales analytics, barcode support, and user role management. Designed for retail stores and small businesses seeking efficiency and control.
+		  </div>
+		</div>
+        <div class="project-card">
+          <div class="project-year">2021</div>
+          <div class="project-title">SMI-QHSE Integrated Management System</div>
+          <div class="project-desc">
+            J2EE app to manage internal audits and QHSE compliance across organizations.
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-year">2019</div>
+          <div class="project-title">Dental Clinic Management System</div>
+          <div class="project-desc">
+            Lightweight Java system for patient records and appointment tracking.
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-year">2019</div>
+          <div class="project-title">SAP Leave Management Program</div>
+          <div class="project-desc">
+            Custom ABAP program to automate leave requests by employee ID and group.
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-year">2018</div>
+          <div class="project-title">Travel Agency Management System</div>
+          <div class="project-desc">
+            PHP-based system for managing bookings, clients, and itineraries.
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-year">2015</div>
+          <div class="project-title">Mail Management Application</div>
+          <div class="project-desc">
+            Java EE system to track incoming/outgoing mail in administrative offices.
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-year">2014</div>
+          <div class="project-title">Payroll Management System</div>
+          <div class="project-desc">
+            J2EE payroll system for automated salary calculation and payslip generation.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Asma. All rights reserved.
+  </footer>
+
+  <script>
+    // Dark/Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check user preference
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedMode = localStorage.getItem('theme');
+
+    if (savedMode === 'dark' || (!savedMode && prefersDark)) {
+      body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        themeToggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+    // Animate skill bars on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.skill-progress').forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => bar.style.width = width, 100);
+        });
+      }, 300);
+    });
+  </script>
+
+</body>
+</html>
+
